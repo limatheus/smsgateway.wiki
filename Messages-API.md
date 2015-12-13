@@ -167,7 +167,7 @@ $options = [
 $message =  SMSGateway::sendMessageToNumber($number, $message, $deviceID, $options);
 
 
-// Sendind a message instantly
+// Sendind a message instantly (without options)
 $deviceID = 1;
 $number = '+44771232343';
 $message = 'Hello World from Laravel!';
@@ -185,7 +185,7 @@ $message =  SMSGateway::sendMessageToNumber($number, $message, $deviceID);
             {
                 "id":"308",
                 "device_id":"4",
-                "message":"hello world!",
+                "message":"hello world from Laravel!",
                 "status":"pending",
                 "send_at":"1414624856",
                 "queued_at":"0",
@@ -220,7 +220,7 @@ $message =  SMSGateway::sendMessageToNumber($number, $message, $deviceID);
     ],
     "fails": [
     "number": "+44771232343",
-    "message": "hello world!",
+    "message": "hello world from Laravel!",
     "device": 1,
     "errors": {
         "device": ["The selected device is invalid"],
@@ -258,7 +258,7 @@ $options = [
 $message =  SMSGateway::sendMessageToManyNumbers($numbers, $message, $deviceID, $options);
 
 
-// Sendind a message with options
+// // Sendind a message instantly (without options)
 $deviceID = 1;
 $numbers = ['+44771232343', '+44771232344'];
 $message = 'Hello World from Laravel!';
@@ -277,7 +277,7 @@ $message =  SMSGateway::sendMessageToManyNumbers($numbers, $message, $deviceID);
             {  
                 "id":"308",
                 "device_id":"4",
-                "message":"hello world!",
+                "message":"hello world from Laravel!",
                 "status":"pending",
                 "send_at":"1414624856",
                 "queued_at":"0",
@@ -298,7 +298,7 @@ $message =  SMSGateway::sendMessageToManyNumbers($numbers, $message, $deviceID);
             {  
                 "id":"309",
                 "device_id":"4",
-                "message":"hello world!",
+                "message":"hello world from Laravel!",
                 "status":"pending",
                 "send_at":"1414624856",
                 "queued_at":"0",
@@ -326,27 +326,102 @@ $message =  SMSGateway::sendMessageToManyNumbers($numbers, $message, $deviceID);
 
 ### Error Example
 ```json
+{  
+    "success":false,
+    "errors":{  
+        "id":[  
+            "The selected contact is invalid."
+        ]
+    }
+}
+```
+---
 
+# Send message to contact
+The most popular use of SMS Gateway API is sending messages. You can use our service to programmatically send a message through your Android phone.
+
+### Parameters
+
+Parameter | Required | Description
+------------ | ------------- | ------------- 
+device | YES | The ID of device you wish to send the message from
+contact | YES | The contact to send the message to
+message | YES | The content of the message to be sent
+send_at | NO | Time to send the message in Unix Time format
+expires_at | NO | Time to give up trying to send the message at in Unix Time format
+
+## Example
+```php
+// Sendind a message with options
+$deviceID = 1;
+$contact = 14;
+$message = 'Hello World from Laravel!';
+
+$options = [
+'send_at' => strtotime('+10 minutes'), // Send the message in 10 minutes
+'expires_at' => strtotime('+1 hour') // Cancel the message in 1 hour if the message is not yet sent
+];
+$options = [
+'send_at' => strtotime('+10 minutes'), // Send the message in 10 minutes
+'expires_at' => strtotime('+1 hour') // Cancel the message in 1 hour if the message is not yet sent
+];
+
+$message =  SMSGateway::sendMessageToContact($contact, $message, $deviceID, $options);
+
+
+// Sendind a message instantly (without options)
+$deviceID = 1;
+$contact = 14;
+$message = 'Hello World from Laravel!';
+
+$message =  SMSGateway::sendMessageToContact($contact, $message, $deviceID);
+
+```
+
+### Success Example
+```json
 {
-	"success": true,
-	"result": {
-		"success": [
-		],
-		"fails": [
-			"number": "+44771232343",
-			"message": "hello world!",
-			"device": 1,
-			"errors": {
-				"device": ["The selected device is invalid"],
-			},
-			"number": "+44771232344",
-			"message": "hello world!",
-			"device": 1
-			"errors": {
-				"device": ["The selected device is invalid"],
-			}
-		]
-	}
+    "success":true,
+    "result":{
+        "success":[
+            {
+                "id":"308",
+                "device_id":"4",
+                "message":"hello world from Laravel!",
+                "status":"pending",
+                "send_at":"1414624856",
+                "queued_at":"0",
+                "sent_at":"0",
+                "delivered_at":"0",
+                "expires_at":"1414634856",
+                "canceled_at":"0",
+                "failed_at":"0",
+                "received_at":"0",
+                "error":"None",
+                "created_at":"1414624856",
+                "contact":{
+                    "id":"14",
+                    "name":"Phyllis Turner",
+                    "number":"+447791064713"
+                }
+            }
+        ],
+        "fails":[
+
+        ]
+    }
+}
+```
+
+### Error Example
+```json
+{  
+    "success":false,
+    "errors":{  
+        "id":[  
+            "The selected contact is invalid."
+        ]
+    }
 }
 ```
 ---
