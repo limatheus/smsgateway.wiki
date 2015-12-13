@@ -528,7 +528,7 @@ $message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID
 }
 ```
 ---
-# Send many messages to many recipients
+## Send many messages to many recipients
 The most popular use of SMS Gateway API is sending messages. You can use our service to programmatically send a message through your Android phone. The many to many API call allows you to send custom bulk messages.
 
 ### Parameters
@@ -550,32 +550,20 @@ expires_at| NO | Time to give up trying to send the message at in Unix Time form
 
 ## Example
 ```php
-// Sendind a message with options
-$deviceID = 1;
-$contacts = [14, 15];
-$message = 'Hello World from Laravel!';
-
-$options = [
-'send_at' => strtotime('+10 minutes'), // Send the message in 10 minutes
-'expires_at' => strtotime('+1 hour') // Cancel the message in 1 hour if the message is not yet sent
-];
-
-$message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID, $options);
-
-
-// Sendind a message instantly (without options)
-$deviceID = 1;
-$contacts = [14, 15];
-$message = 'Hello World from Laravel!';
-
-
-$message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID);
-
-```
-
-### Success Example
-```json
-{
+// Sendind many messages
+$data[] = [
+'device' => 1,
+'number' => '+4412345678',
+'message' => 'Hello World 1',
+'send_at' => strtotime('+10 minutes'),
+'expire_at' => strtotime('+1 hour'){  
+    "success":true,
+    "result":{  
+        "success":[  
+            {  
+                "id":"308",
+                "device_id":"4",
+                "message"{
     "success":true,
     "result":{
         "success":[
@@ -623,6 +611,73 @@ $message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID
             }
         ],
         "fails":[
+
+        ]
+    }
+}:"hello world from Laravel!",
+                "status":"pending",
+                "send_at":"1414624856",
+                "queued_at":"0",
+                "sent_at":"0",
+                "delivered_at":"0",
+                "expires_at":"1414634856",
+                "canceled_at":"0",
+                "failed_at":"0",
+                "received_at":"0",
+                "error":"None",
+                "created_at":"1414624856",
+                "contact":{  
+                    "id":"14",
+                    "name":"Phyllis Turner",
+                    "number":"+447791064713"
+                }
+            }
+        ],
+        "fails":[  
+
+        ]
+    }
+}
+];
+
+$data[] = [
+'device' => 2,
+'contact' => 1,
+'message' => 'Hello World 2'
+];
+
+$message =  SMSGateway::sendManyMessages($data);
+```
+
+### Success Example
+```json
+{  
+    "success":true,
+    "result":{  
+        "success":[  
+            {  
+                "id":"308",
+                "device_id":"4",
+                "message":"hello world from Laravel!",
+                "status":"pending",
+                "send_at":"1414624856",
+                "queued_at":"0",
+                "sent_at":"0",
+                "delivered_at":"0",
+                "expires_at":"1414634856",
+                "canceled_at":"0",
+                "failed_at":"0",
+                "received_at":"0",
+                "error":"None",
+                "created_at":"1414624856",
+                "contact":{  
+                    "id":"14",
+                    "name":"Phyllis Turner",
+                    "number":"+447791064713"
+                }
+            }
+        ],
+        "fails":[  
 
         ]
     }
