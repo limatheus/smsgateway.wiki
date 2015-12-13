@@ -469,7 +469,7 @@ $message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID
             {
                 "id":"308",
                 "device_id":"4",
-                "message":"hello world!",
+                "message":"hello world from Laravel!",
                 "status":"pending",
                 "send_at":"1414624856",
                 "queued_at":"0",
@@ -490,7 +490,7 @@ $message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID
             {
                 "id":"309",
                 "device_id":"4",
-                "message":"hello world!",
+                "message":"hello world from Laravel!",
                 "status":"pending",
                 "send_at":"1414624856",
                 "queued_at":"0",
@@ -528,3 +528,115 @@ $message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID
 }
 ```
 ---
+# Send many messages to many recipients
+The most popular use of SMS Gateway API is sending messages. You can use our service to programmatically send a message through your Android phone. The many to many API call allows you to send custom bulk messages.
+
+### Parameters
+
+Parameter | Required | Description
+------------ | ------------- | ------------- 
+data | YES | An array in the following format: 
+
+#### Array format
+
+key | Required | Description
+------------ | ------------- | ------------- 
+device | YES | The ID of device you wish to send the message from
+number / contact| YES | Either number / contact id of recipient
+message| YES | The content of message to be sent
+send_at| NO | Time to send the message in Unix Time format
+expires_at| NO | Time to give up trying to send the message at in Unix Time format
+
+
+## Example
+```php
+// Sendind a message with options
+$deviceID = 1;
+$contacts = [14, 15];
+$message = 'Hello World from Laravel!';
+
+$options = [
+'send_at' => strtotime('+10 minutes'), // Send the message in 10 minutes
+'expires_at' => strtotime('+1 hour') // Cancel the message in 1 hour if the message is not yet sent
+];
+
+$message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID, $options);
+
+
+// Sendind a message instantly (without options)
+$deviceID = 1;
+$contacts = [14, 15];
+$message = 'Hello World from Laravel!';
+
+
+$message =  SMSGateway::sendMessageToManyContacts($contacts, $message, $deviceID);
+
+```
+
+### Success Example
+```json
+{
+    "success":true,
+    "result":{
+        "success":[
+            {
+                "id":"308",
+                "device_id":"4",
+                "message":"hello world from Laravel!",
+                "status":"pending",
+                "send_at":"1414624856",
+                "queued_at":"0",
+                "sent_at":"0",
+                "delivered_at":"0",
+                "expires_at":"1414634856",
+                "canceled_at":"0",
+                "failed_at":"0",
+                "received_at":"0",
+                "error":"None",
+                "created_at":"1414624856",
+                "contact":{
+                    "id":"14",
+                    "name":"+44771232343",
+                    "number":"+44771232343"
+                }
+            },
+            {
+                "id":"309",
+                "device_id":"4",
+                "message":"hello world from Laravel!",
+                "status":"pending",
+                "send_at":"1414624856",
+                "queued_at":"0",
+                "sent_at":"0",
+                "delivered_at":"0",
+                "expires_at":"1414634856",
+                "canceled_at":"0",
+                "failed_at":"0",
+                "received_at":"0",
+                "error":"None",
+                "created_at":"1414624856",
+                "contact":{
+                    "id":"15",
+                    "name":"+44771232344",
+                    "number":"+44771232344"
+                }
+            }
+        ],
+        "fails":[
+
+        ]
+    }
+}
+```
+
+### Error Example
+```json
+{  
+    "success":false,
+    "errors":{  
+        "id":[  
+            "The selected contact is invalid."
+        ]
+    }
+}
+```
