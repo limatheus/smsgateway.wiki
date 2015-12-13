@@ -7,4 +7,4 @@ In order to turn your Android phone into a SMS Gateway you will need to download
 # Step 2 - Sign Up!
 In order to use the SMS Gateway API service you will need to open your self an account with us. The account is completely free! You can register on the SMS Gateway API app or on our website here!
 
-[Register For Free](https://smsgateway.me/admin/users/login#signup)
+<a href="https://smsgateway.me/admin/users/login#signup" target="_blank"> Register For Free</a>
