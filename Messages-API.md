@@ -326,29 +326,27 @@ $message =  SMSGateway::sendMessageToManyNumbers($numbers, $message, $deviceID);
 
 ### Error Example
 ```json
-{  
-    "success":true,
-    "result":{  
-        "success":[  
 
-        ],
-        "fails":[  
-            "number":"+44771232343"            "message":"hello world!",
-            "device":1            "errors":{  
-                "device":[  
-                    "The selected device is invalid"
-                ],
-
-            },
-            "number":"+44771232344"            "message":"hello world!",
-            "device":1            "errors":{  
-                "device":[  
-                    "The selected device is invalid"
-                ],
-
-            }
-        ]
-    }
+{
+	"success": true,
+	"result": {
+		"success": [
+		],
+		"fails": [
+			"number": "+44771232343",
+			"message": "hello world!",
+			"device": 1,
+			"errors": {
+				"device": ["The selected device is invalid"],
+			},
+			"number": "+44771232344",
+			"message": "hello world!",
+			"device": 1
+			"errors": {
+				"device": ["The selected device is invalid"],
+			}
+		]
+	}
 }
 ```
 ---
