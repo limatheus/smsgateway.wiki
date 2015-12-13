@@ -216,14 +216,16 @@ $message =  SMSGateway::sendMessageToNumber($number, $message, $deviceID);
 {
     "success": true,
     "result": {
-        "success": [],
-        "fails": [
-            "number": "+44771232343"
-            "message": "hello world!",
-            "device": 1 "errors": {
-                "device": ["The selected device is invalid"],
-            }
-        ]
+    "success": [
+    ],
+    "fails": [
+    "number": "+44771232343",
+    "message": "hello world!",
+    "device": 1,
+    "errors": {
+        "device": ["The selected device is invalid"],
+        }
+    ]
     }
 }
 ```
