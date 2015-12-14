@@ -2,6 +2,7 @@
 
 Read the documentation to find out how to perform a wide variety of tasks including sending and receiving SMS messages programmatically through your Android phone using our API service!
 
+* [Installation](https://github.com/limatheus/smsgateway/wiki/Installation)
 * [Getting Started](https://github.com/limatheus/smsgateway/wiki/Getting-Started)
 * [Authentication](https://github.com/limatheus/smsgateway/wiki/Authentication)
 * [Device API](https://github.com/limatheus/smsgateway/wiki/Device-API)
