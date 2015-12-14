@@ -2,7 +2,6 @@
 
 Read the documentation to find out how to perform a wide variety of tasks including sending and receiving SMS messages programmatically through your Android phone using our API service!
 
-* [Home](https://github.com/limatheus/smsgateway/wiki)
 * [Getting Started](https://github.com/limatheus/smsgateway/wiki/Getting-Started)
 * [Authentication](https://github.com/limatheus/smsgateway/wiki/Authentication)
 * [Device API](https://github.com/limatheus/smsgateway/wiki/Device-API)
@@ -13,3 +12,6 @@ Read the documentation to find out how to perform a wide variety of tasks includ
  * [Fetch Single Message](https://github.com/limatheus/smsgateway/wiki/Messages-API#fetch-single-message)
  * [Send message to number](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-message-to-number)
  * [Send message to many numbers](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-message-to-many-numbers)
+ * [Send message to contact](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-message-to-contact)
+ * [Send message to many contacts](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-message-to-many-contacts)
+ * [Send many messages to many recipients](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-many-messages-to-many-recipients)
