@@ -11,7 +11,7 @@ or manually update your `composer.json` file
 ```json
 {
     "require": {
-        "limatheus/smsgateway": "^0.0.3"
+        "limatheus/smsgateway": "^1.0.0"
     }
 }
 ```
