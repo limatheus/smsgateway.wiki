@@ -12,3 +12,5 @@
  * [Send message to contact](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-message-to-contact)
  * [Send message to many contacts](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-message-to-many-contacts)
  * [Send many messages to many recipients](https://github.com/limatheus/smsgateway/wiki/Messages-API#send-many-messages-to-many-recipients)
+* [Contacts API](https://github.com/limatheus/smsgateway/wiki/Contacts-API)
+* [Callbacks](https://github.com/limatheus/smsgateway/wiki/Callbacks)
